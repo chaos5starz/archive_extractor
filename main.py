@@ -1,4 +1,5 @@
 import FreeSimpleGUI as sg
+from ZIP_extractor import extract_archive
 
 sg.theme("Black")
 label1 = sg.Text("select archive")
@@ -16,5 +17,15 @@ layout = [[label1 , input1 , choose_button1] ,
 
 win = sg.Window("Archive Extractor" , layout = layout)
 
-win.read()
+while True:
+    event, values = win.read()
+    if event =="extract":
+        archive_path = values["archive"]
+        destination = values["folder"]
+        extract_archive(archive_path, destination)
+        win["output"].update(value = "complete!")
+
+    if event == sg.WIN_CLOSED:
+        break
+
 win.close()
